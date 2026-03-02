@@ -1,0 +1,16 @@
+name: Demo
+
+on:
+  workflow_dispatch:
+    # Allow manual trigger
+env:
+  ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "Give me a joke"
+          claude_args: "--dangerously-skip-permissions --model ggml-org/gpt-oss-120b-GGUF"
